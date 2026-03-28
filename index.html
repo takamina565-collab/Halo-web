@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Pesan Untuk Kamu 🖤</title>
+
+    <style>
+        #overlay {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.3);
+    top: 0;
+    left: 0;
+    opacity: 0;
+    transition: 1s;
+    pointer-events: none;
+}
+    @keyframes pulse {
+    0% {
+        box-shadow: 0 0 10px white;
+    }
+    50% {
+        box-shadow: 0 0 25px white;
+    }
+    100% {
+        box-shadow: 0 0 10px white;
+    }
+}
+    h1 {
+    font-size: 28px;
+    text-shadow: 0 0 10px rgba(255,255,255,0.8),
+                 0 0 20px rgba(255,255,255,0.4);
+    transition: 0.3s;
+}
+
+p {
+    text-shadow: 0 0 8px rgba(0,0,0,0.8);
+}
+    button:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 5px white;
+}
+  body {
+    background: url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23") no-repeat center center/cover;
+    background-size: cover;
+    color: white;
+    font-family: Georgia, serif;
+    text-align: center;
+    margin-top: 100px;
+    overflow: hidden;
+}
+
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0,0,0,0.35);
+    z-index: -1;
+}
+
+    h1 {
+        animation: fadeIn 2s ease;
+    }
+
+    p {
+        color: #ccc;
+        animation: fadeIn 3s ease;
+    }
+
+   button {
+    padding: 14px 30px;
+    font-size: 16px;
+    background: linear-gradient(45deg, #ffffff, #cccccc);
+    color: black;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+
+    transition: 0.3s;
+    box-shadow: 0 0 10px white;
+
+    animation: pulse 2s infinite;
+}
+
+button:hover {
+    transform: scale(1.1); /* jangan terlalu gede */
+}
+
+button:active {
+    transform: scale(0.95);
+    box-shadow: 0 0 5px white;
+}
+
+    #pesan {
+    transition: 0.5s;
+    display: none;
+    margin: 30px auto;
+    padding: 25px;
+    width: 320px;
+
+    background: rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(12px);
+
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.5);
+
+    animation: fadeIn 1.5s ease;
+}
+
+    #typing {
+    line-height: 1.6;
+    font-size: 16px;
+}
+
+.rose {
+    font-size: 40px;
+    margin-bottom: 20px;
+    animation: fadeIn 3s ease;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.rose-fall {
+    position: fixed;
+    top: -50px;
+    font-size: 24px;
+    animation: fall linear infinite;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh);
+        opacity: 0;
+    }
+}
+.butterfly {
+    position: fixed;
+    top: 50%;
+    left: -50px;
+    font-size: 50px;
+
+    animation: fly 5s linear forwards, flap 0.4s infinite;
+
+    z-index: 3;
+    filter: drop-shadow(0 0 10px white);
+}
+
+@keyframes fly {
+    0% {
+        translate: 0 0;
+    }
+    25% {
+        translate: 25vw -50px;
+    }
+    50% {
+        translate: 50vw 30px;
+    }
+    75% {
+        translate: 75vw -40px;
+    }
+    100% {
+        translate: 110vw 0;
+        opacity: 0;
+    }
+}
+
+@keyframes flap {
+    0% {
+        transform: scale(1) rotate(0deg);
+    }
+    25% {
+        transform: scale(1.1, 0.9) rotate(5deg);
+    }
+    50% {
+        transform: scale(0.9, 1.1) rotate(-5deg);
+    }
+    75% {
+        transform: scale(1.1, 0.9) rotate(5deg);
+    }
+    100% {
+        transform: scale(1) rotate(0deg);
+    }
+}
+    
+</style>
+</head>
+<div id="overlay"></div>
+<body>
+    <audio autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+</audio>
+
+    <div class="rose">🖤🌹🖤</div>
+
+    <h1>Hai kamu...</h1>
+    <p>Aku cuma mau bilang sesuatu</p>
+
+    <button onclick="tampilPesan()">Klik disini 🖤</button>
+
+    <p style="margin-top:20px; font-size:12px; color:#888;">
+    dari seseorang yang diam-diam peduli 🖤
+    </p>
+
+    <div id="pesan">
+    <p id="typing"></p>
+ </div>
+
+   <script>
+function tampilPesan() {
+    createButterfly(); 
+
+    document.getElementById("overlay").style.opacity = "1";
+
+    setTimeout(() => {
+        document.getElementById("pesan").style.display = "block";
+        typeEffect(); 
+    }, 3000); 
+}
+
+const text = "Semangat terus ya cantik 🖤...\nAku selalu ada buat kamu 🌹";
+let index = 0;
+
+function typeEffect() {
+    if (index < text.length) {
+        document.getElementById("typing").innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typeEffect, 50);
+    }
+}
+</script>
+<script>
+function createRose() {
+    const rose = document.createElement("div");
+    rose.innerHTML = "🌹";
+    rose.classList.add("rose-fall");
+
+    rose.style.left = Math.random() * window.innerWidth + "px";
+    rose.style.animationDuration = (Math.random() * 3 + 2) + "s";
+
+    document.body.appendChild(rose);
+
+    setTimeout(() => {
+        rose.remove();
+    }, 5000);
+
+}
+function createButterfly() {
+    const butterfly = document.createElement("div");
+    butterfly.innerHTML = "🦋";
+    butterfly.classList.add("butterfly");
+
+    butterfly.style.fontSize = (Math.random() * 30 + 60) + "px";
+
+    butterfly.style.top = Math.random() * 80 + "%";
+
+    document.body.appendChild(butterfly);
+
+    setTimeout(() => {
+        butterfly.remove();
+    }, 4000);
+}
+
+setInterval(createRose, 300);
+</script>
+</body>
+</html>
